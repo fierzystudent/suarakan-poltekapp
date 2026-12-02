@@ -2,7 +2,7 @@
 window.PORTAL_CONFIG = {
   // Tempel URL Web App Google Apps Script setelah deploy (lihat PANDUAN_SETUP.md).
   // Jika kosong, formulir menyimpan data sementara secara lokal di browser.
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyGR2Y7p5ghTq5ONjijwMmQNKRjP051JCq5v8EZRwmgD9_BAYN6G_2TG69eRDUOhzHX/exec",
 
   // Opsional: URL endpoint GET Google Apps Script jika konten artikel ingin ditarik dari Google Sheets.
   GOOGLE_SHEET_READ_URL: "",
