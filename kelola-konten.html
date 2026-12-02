@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Konten (Tim BEM) · Input PNG &amp; Artikel Mudah | Suarakan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "system-ui", "sans-serif"],
+            body: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="kelola-konten" class="bg-[#fafafa] text-[#0a1c32] antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 light-surface">
+    <section class="bg-[#140924] text-[#ebf1ff] border-b-2 border-[#000000] py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-3">
+        <span class="sticker-chip bg-[#b7e44b] text-[#140924] w-fit">Alat Bantu Developer &amp; Redaksi BEM</span>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-white">Kelola Konten: Tambah Gambar PNG &amp; Artikel Tanpa Edit HTML</h1>
+        <p class="text-sm sm:text-base text-[#d4e3ff] max-w-3xl">
+          Isi formulir di bawah, unggah tangkapan layar PNG/JPG, lihat pratinjau langsung, lalu pilih <strong>Simpan ke Preview Browser</strong> (untuk uji tampilan di browser ini) atau <strong>Unduh File Data (.js)</strong> untuk memperbarui file di folder <code class="px-1 bg-[#1a0b30] text-[#b7e44b] rounded">data/</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-[#f0f3ff] py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form id="content-builder-form" class="lg:col-span-7 nb-card p-6 sm:p-8 flex flex-col gap-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="builder-target" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Target Halaman</label>
+              <select id="builder-target" class="nb-input text-sm font-bold">
+                <option value="literasi">Zona Literasi</option>
+                <option value="zona-aman">Zona Aman</option>
+              </select>
+            </div>
+            <div>
+              <label for="builder-date" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Tanggal Publikasi</label>
+              <input id="builder-date" type="text" class="nb-input text-sm" placeholder="Contoh: 25 Nov 2026" />
+            </div>
+          </div>
+
+          <div>
+            <label for="builder-title" class="block font-display font-bold text-sm text-[#0a1c32] mb-1.5">Judul Artikel / Kajian</label>
+            <input id="builder-title" type="text" class="nb-input text-sm" placeholder="Tuliskan judul berita atau bedah fakta..." />
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#e6eeff] border-2 border-[#140924] flex flex-col gap-3">
+            <label for="builder-png-input" class="font-display font-bold text-sm text-[#0a1c32]">Tangkapan Layar Berita / Gambar (PNG atau JPG)</label>
+            <input id="builder-png-input" type="file" accept="image/png,image/jpeg,image/webp" class="text-xs text-[#0a1c32] file:mr-3 file:py-2 file:px-3 file:rounded file:border-2 file:border-[#000000] file:bg-white file:font-bold" />
+            <div>
+              <label for="builder-image-path" class="block font-display font-bold text-xs uppercase text-[#4b4456] mb-1">Path File untuk Unduh .js (Otomatis terisi saat pilih file)</label>
+              <input id="builder-image-path" type="text" class="nb-input text-xs" placeholder="assets/literasi/nama-gambar.png" />
+            </div>
+            <img id="builder-png-preview" alt="Pratinjau gambar unggahan" class="hidden w-full max-h-52 object-contain rounded border-2 border-[#140924] bg-white" />
+          </div>
+
+          <div id="literasi-only-fields" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="builder-lit-category" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Kategori</label>
+                <select id="builder-lit-category" class="nb-input text-sm font-semibold">
+                  <option value="Bedah Framing">Bedah Framing</option>
+                  <option value="Cek Fakta Kampus">Cek Fakta Kampus</option>
+                  <option value="Kajian Kebijakan">Kajian Kebijakan</option>
+                </select>
+              </div>
+              <div>
+                <label for="builder-lit-status" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Label Status Verifikasi</label>
+                <select id="builder-lit-status" class="nb-input text-sm font-semibold">
+                  <option value="Terverifikasi">Terverifikasi</option>
+                  <option value="Framing Sepihak">Framing Sepihak</option>
+                  <option value="Perlu Klarifikasi">Perlu Klarifikasi</option>
+                  <option value="Misinformasi">Misinformasi</option>
+                  <option value="Kajian Data">Kajian Data</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="builder-caption" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Keterangan Gambar Screenshot</label>
+              <input id="builder-caption" type="text" class="nb-input text-sm" placeholder="Contoh: Tangkapan layar postingan medsos tanggal..." />
+            </div>
+
+            <div>
+              <label for="builder-narasi" class="block font-display font-bold text-sm text-[#8a005f] mb-1">Narasi / Framing yang Beredar</label>
+              <textarea id="builder-narasi" rows="3" class="nb-input text-sm" placeholder="Jelaskan isi klaim atau potongan isu yang sedang ramai dibicarakan..."></textarea>
+            </div>
+
+            <div>
+              <label for="builder-fakta" class="block font-display font-bold text-sm text-[#5600b4] mb-1">Temuan Uji Fakta &amp; Keterangan Lanjutan</label>
+              <textarea id="builder-fakta" rows="4" class="nb-input text-sm" placeholder="Tuliskan hasil verifikasi, data pembanding, dan konteks utuh tanpa framing..."></textarea>
+            </div>
+
+            <div>
+              <label for="builder-poin" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Poin Verifikasi (1 poin per baris)</label>
+              <textarea id="builder-poin" rows="3" class="nb-input text-sm" placeholder="Contoh:&#10;Sumber primer berasal dari surat edaran resmi nomor...&#10;Klaim di medsos memotong paragraf kedua..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="builder-sumber-label" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Nama Sumber Rujukan</label>
+                <input id="builder-sumber-label" type="text" class="nb-input text-sm" placeholder="Contoh: Siaran Pers Resmi / Dokumen SK" />
+              </div>
+              <div>
+                <label for="builder-sumber-url" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Tautan Sumber</label>
+                <input id="builder-sumber-url" type="url" class="nb-input text-sm" placeholder="https://..." />
+              </div>
+            </div>
+          </div>
+
+          <div id="zonaaman-only-fields" class="hidden flex flex-col gap-4">
+            <div>
+              <label for="builder-ra-category" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1">Kategori Materi Zona Aman</label>
+              <select id="builder-ra-category" class="nb-input text-sm font-semibold">
+                <option value="Tolak Perundungan">Tolak Perundungan</option>
+                <option value="Tolak Pelecehan">Tolak Pelecehan</option>
+                <option value="Pemberdayaan &amp; Hak Korban">Pemberdayaan &amp; Hak Korban</option>
+                <option value="Info Satgas PPKPT">Info Satgas PPKPT</option>
+              </select>
+            </div>
+            <div>
+              <label for="builder-ra-body" class="block font-display font-bold text-sm text-[#0a1c32] mb-1">Isi Artikel / Panduan Lengkap</label>
+              <textarea id="builder-ra-body" rows="6" class="nb-input text-sm" placeholder="Tuliskan materi edukasi, panduan langkah perlindungan, atau hak mahasiswa..."></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="save-local-preview-btn" class="nb-btn nb-btn-lime text-xs uppercase">Simpan ke Preview Browser</button>
+            <button type="button" id="download-data-js-btn" class="nb-btn nb-btn-primary text-xs uppercase">Unduh File Data (.js)</button>
+            <button type="button" id="copy-json-btn" class="nb-btn nb-btn-ghost text-xs uppercase">Salin JSON</button>
+          </div>
+        </form>
+
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="nb-card p-5 flex flex-col gap-3">
+            <h2 class="font-display font-bold text-lg text-[#0a1c32]">Pratinjau Kartu Langsung</h2>
+            <div id="builder-live-preview"></div>
+          </div>
+
+          <div class="nb-card p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display font-bold text-base text-[#0a1c32]">Tersimpan di Preview Lokal</h2>
+              <button type="button" id="clear-custom-btn" class="text-xs font-bold text-[#ba1a1a] underline">Bersihkan</button>
+            </div>
+            <div id="custom-saved-list" class="flex flex-col gap-2"></div>
+          </div>
+
+          <div class="nb-card p-5 flex flex-col gap-2">
+            <label for="builder-code-output" class="font-display font-bold text-xs uppercase text-[#0a1c32]">Output JSON Siap Tempel</label>
+            <textarea id="builder-code-output" rows="7" readonly class="nb-input text-xs font-mono bg-[#f0f3ff]"></textarea>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="data/zona-literasi.js"></script>
+  <script src="data/zona-aman.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/kelola-konten.js"></script>
+</body>
+</html>

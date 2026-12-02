@@ -1,0 +1,229 @@
+:root {
+  --color-obsidian: #140924;
+  --color-obsidian-soft: #1a0b30;
+  --color-violet: #7300ed;
+  --color-violet-accessible: #5600b4;
+  --color-magenta: #f00fa9;
+  --color-magenta-accessible: #b0007b;
+  --color-lime: #b7e44b;
+  --color-lime-ink: #151f00;
+  --color-periwinkle: #bfd0ee;
+  --color-surface: #fafafa;
+  --color-surface-tint: #f0f3ff;
+  --color-ink: #0a1c32;
+  --color-ink-muted: #4b4456;
+  --color-royal: #546ffa;
+  --color-danger: #ba1a1a;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Visible keyboard focus ring across light and dark sections */
+:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+.light-surface :focus-visible {
+  outline: 3px solid var(--color-violet-accessible);
+  outline-offset: 2px;
+}
+
+/* Neo-brutalist mechanical containers and interaction offsets */
+.nb-card {
+  background-color: var(--color-surface);
+  border: 2.5px solid var(--color-obsidian);
+  border-radius: 0.5rem;
+  box-shadow: 5px 5px 0 var(--color-violet);
+}
+
+.nb-card-dark {
+  background-color: var(--color-obsidian-soft);
+  border: 2.5px solid var(--color-lime);
+  border-radius: 0.5rem;
+  box-shadow: 5px 5px 0 var(--color-magenta);
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 2.5px solid #000000;
+  border-radius: 0.5rem;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  cursor: pointer;
+}
+
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.nb-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #000000;
+}
+
+.nb-btn-primary {
+  background-color: var(--color-violet);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.nb-btn-primary:hover {
+  background-color: var(--color-violet-accessible);
+  box-shadow: 6px 6px 0 var(--color-lime);
+}
+
+.nb-btn-magenta {
+  background-color: var(--color-magenta-accessible);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.nb-btn-magenta:hover {
+  background-color: var(--color-magenta);
+  color: var(--color-obsidian);
+  box-shadow: 6px 6px 0 var(--color-violet);
+}
+
+.nb-btn-lime {
+  background-color: var(--color-lime);
+  color: var(--color-obsidian);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.nb-btn-lime:hover {
+  background-color: #c5f258;
+  box-shadow: 6px 6px 0 var(--color-magenta);
+}
+
+.nb-btn-ghost {
+  background-color: var(--color-surface);
+  color: var(--color-violet-accessible);
+  border-color: var(--color-violet-accessible);
+  box-shadow: 3px 3px 0 var(--color-violet);
+}
+
+.nb-btn-ghost:hover {
+  background-color: var(--color-surface-tint);
+  box-shadow: 5px 5px 0 var(--color-obsidian);
+}
+
+.nb-input {
+  width: 100%;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-violet-accessible);
+  border-radius: 0.375rem;
+  padding: 0.75rem 0.95rem;
+  font-size: 1rem;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.nb-input::placeholder {
+  color: #5c5368;
+}
+
+.nb-input:focus {
+  outline: none;
+  border-color: var(--color-obsidian);
+  box-shadow: 3px 3px 0 var(--color-magenta);
+}
+
+/* Y2K sticker chip accent from DESIGN.md */
+.sticker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sticker-tilt-left {
+  transform: rotate(-2deg);
+}
+
+.sticker-tilt-right {
+  transform: rotate(2deg);
+}
+
+/* Edge-to-edge ticker tape ribbon from DESIGN.md */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  padding: 0.65rem 0;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .nb-btn,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transition: none;
+    transform: none;
+  }
+}

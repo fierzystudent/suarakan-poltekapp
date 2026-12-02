@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona Bersuara · Pengaduan Mahasiswa Politeknik APP Jakarta | Suarakan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "system-ui", "sans-serif"],
+            body: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="zona-bersuara" class="bg-[#fafafa] text-[#0a1c32] antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 light-surface">
+    <section class="bg-[#140924] text-[#ebf1ff] border-b-2 border-[#000000]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3 max-w-3xl">
+          <nav aria-label="Breadcrumb" class="text-xs font-display font-bold uppercase tracking-wider text-[#b7e44b]">
+            <a href="index.html" class="hover:underline">Beranda</a> / <span>Zona Bersuara</span>
+          </nav>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            Zona Bersuara: Sampaikan Keluhan &amp; Aspirasi Mahasiswa
+          </h1>
+          <p class="text-sm sm:text-base text-[#d4e3ff] leading-relaxed">
+            Gunakan laman ini untuk mengirimkan aduan terkait fasilitas kelas maupun laboratorium, kebijakan UKT, layanan disabilitas, atau layanan birokrasi di Politeknik APP Jakarta beserta lampiran pendukungnya.
+          </p>
+        </div>
+
+        <div id="sheets-connection-badge" class="sticker-chip bg-[#bfd0ee] text-[#0a1c32] shrink-0">
+          <span>Memeriksa status koneksi...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f0f3ff] py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 nb-card p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-[#140924]">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[#5600b4] text-[26px]" aria-hidden="true">rate_review</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-[#0a1c32]">Formulir Pengaduan &amp; Lampiran</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-[#e6eeff] border border-[#140924] font-display font-bold text-xs text-[#0a1c32]">Zona Bersuara</span>
+          </div>
+
+          <form id="zona-bersuara-form" class="flex flex-col gap-5" novalidate>
+            <input type="hidden" id="klaster-input" value="Fasilitas &amp; Lab" />
+
+            <fieldset class="flex flex-col gap-2">
+              <legend class="font-display font-bold text-sm text-[#0a1c32] mb-1">1. Pilih Klaster Masalah Kampus</legend>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" data-category-pill="Fasilitas &amp; Lab" aria-pressed="true" class="min-h-[44px] px-4 py-2 rounded-lg border-2 border-[#000000] bg-[#7300ed] text-white shadow-[3px_3px_0_#000000] font-display font-bold text-xs sm:text-sm transition-colors">
+                  Fasilitas &amp; Lab
+                </button>
+                <button type="button" data-category-pill="UKT &amp; Kemahasiswaan" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-lg border-2 border-[#000000] bg-[#f0f3ff] text-[#0a1c32] hover:bg-[#e6eeff] font-display font-bold text-xs sm:text-sm transition-colors">
+                  UKT &amp; Kemahasiswaan
+                </button>
+                <button type="button" data-category-pill="Layanan Disabilitas" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-lg border-2 border-[#000000] bg-[#f0f3ff] text-[#0a1c32] hover:bg-[#e6eeff] font-display font-bold text-xs sm:text-sm transition-colors">
+                  Layanan Disabilitas
+                </button>
+                <button type="button" data-category-pill="Layanan Birokrasi" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-lg border-2 border-[#000000] bg-[#f0f3ff] text-[#0a1c32] hover:bg-[#e6eeff] font-display font-bold text-xs sm:text-sm transition-colors">
+                  Layanan Birokrasi
+                </button>
+                <button type="button" data-category-pill="Lainnya" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded-lg border-2 border-[#000000] bg-[#f0f3ff] text-[#0a1c32] hover:bg-[#e6eeff] font-display font-bold text-xs sm:text-sm transition-colors">
+                  Lainnya
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="uraian-input" class="font-display font-bold text-sm text-[#0a1c32]">
+                2. Uraian Keluhan atau Aspirasi <span class="text-[#ba1a1a]">*</span>
+              </label>
+              <textarea id="uraian-input" rows="5" required class="nb-input" placeholder="Jelaskan lokasi, waktu kejadian, serta detail masalah atau usulan perbaikan yang ingin disampaikan ke BEM..."></textarea>
+            </div>
+
+            <div class="p-4 rounded-lg bg-[#f0f3ff] border-2 border-[#140924] flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <label for="anon-toggle" class="flex items-center gap-3 cursor-pointer min-h-[44px]">
+                  <input id="anon-toggle" type="checkbox" checked class="w-5 h-5 accent-[#b0007b] cursor-pointer" />
+                  <div>
+                    <span class="block font-display font-bold text-sm text-[#0a1c32]">Kirim Sebagai Anonim</span>
+                    <span class="block text-xs text-[#4b4456]">Centang jika Anda tidak ingin mencantumkan nama atau kontak</span>
+                  </div>
+                </label>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <label for="urgensi-select" class="font-display font-bold text-xs uppercase text-[#0a1c32]">Urgensi:</label>
+                  <select id="urgensi-select" class="nb-input py-2 px-3 w-auto text-sm font-semibold">
+                    <option value="Normal">Normal</option>
+                    <option value="Mendesak">Mendesak</option>
+                    <option value="Masukan Berkala">Masukan Berkala</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="identity-fields" class="hidden pt-3 border-t border-[#cdc2d9]">
+                <label for="identitas-input" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">
+                  Nama / Prodi / Kontak WA atau Email (Opsional jika ingin dihubungi balik)
+                </label>
+                <input id="identitas-input" type="text" class="nb-input text-sm" placeholder="Contoh: Raka - MLIE / WA 08xx..." />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="lampiran-input" class="font-display font-bold text-sm text-[#0a1c32]">
+                3. Lampiran Foto atau Dokumen Pendukung (Opsional, Maks. 4 MB)
+              </label>
+              <label id="lampiran-dropzone" for="lampiran-input" class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg border-2 border-dashed border-[#5600b4] bg-[#fafafa] hover:bg-[#e6eeff] cursor-pointer transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[#5600b4] text-[28px]" aria-hidden="true">upload_file</span>
+                  <div>
+                    <p class="font-display font-bold text-sm text-[#0a1c32]">Pilih atau seret file ke sini</p>
+                    <p class="text-xs text-[#4b4456]">Mendukung PNG, JPG, PDF, atau dokumen (maks. 4 MB)</p>
+                  </div>
+                </div>
+                <span class="nb-btn nb-btn-ghost text-xs uppercase px-3 py-2">Pilih File</span>
+                <input id="lampiran-input" type="file" accept="image/*,.pdf,.doc,.docx" class="sr-only" />
+              </label>
+              <div id="lampiran-error" class="hidden p-3 rounded-lg border-2 border-[#ba1a1a] bg-[#ffdad6] text-[#93000a] text-xs font-semibold"></div>
+              <div id="lampiran-preview" class="hidden"></div>
+            </div>
+
+            <div id="suara-submit-feedback" role="status" aria-live="polite" class="hidden"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-[#4b4456]">
+                Untuk laporan perundungan atau pelecehan yang butuh privasi ekstra, gunakan laman <a href="zona-aman.html" class="font-bold text-[#b0007b] underline">Zona Aman</a>.
+              </p>
+              <button type="submit" id="suara-submit-btn" class="nb-btn nb-btn-primary text-sm uppercase px-6 py-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                <span>Kirim Aspirasi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="nb-card p-6 flex flex-col gap-4">
+            <h2 class="font-display font-bold text-xl text-[#0a1c32] flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#5600b4]" aria-hidden="true">assignment</span>
+              <span>Alur Penanganan Zona Bersuara</span>
+            </h2>
+            <p class="text-sm text-[#4b4456]">
+              Setiap aduan yang Anda kirimkan diterima langsung oleh tim penerima aspirasi BEM Politeknik APP Jakarta untuk ditelaah secara terstruktur.
+            </p>
+            <ol class="flex flex-col gap-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#b7e44b] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Mahasiswa Mengisi Form &amp; Lampiran</p>
+                  <p class="text-xs text-[#4b4456]">Teks pengaduan dan foto atau dokumen bukti dikemas otomatis saat dikirim.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#e6eeff] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Pencatatan &amp; Pengarsipan Terstruktur</p>
+                  <p class="text-xs text-[#4b4456]">Laporan beserta tautan lampiran terdokumentasi rapi di sistem internal penerima aspirasi BEM.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#ffd8e8] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Kajian &amp; Koordinasi ke Unit Terkait</p>
+                  <p class="text-xs text-[#4b4456]">Tim advokasi BEM menindaklanjuti ke pengelola fasilitas, program studi, atau bagian Kemahasiswaan Politeknik APP Jakarta.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="nb-card p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg text-[#0a1c32]">Riwayat Kiriman Sesi Lokal</h2>
+                <p class="text-xs text-[#4b4456]">Catatan kiriman sementara yang tersimpan di browser Anda saat ini.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="export-local-csv-btn" class="nb-btn nb-btn-lime text-xs px-3 py-1.5">Unduh CSV</button>
+                <button type="button" id="clear-local-log-btn" class="nb-btn nb-btn-ghost text-xs px-3 py-1.5">Bersihkan</button>
+              </div>
+            </div>
+            <div id="local-log-list" class="flex flex-col gap-3 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sheets-client.js"></script>
+  <script src="js/zona-bersuara.js"></script>
+</body>
+</html>

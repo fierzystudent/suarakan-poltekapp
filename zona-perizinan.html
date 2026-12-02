@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona Perizinan · Pengajuan Izin Kegiatan &amp; Program Kerja | Suarakan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "system-ui", "sans-serif"],
+            body: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="zona-perizinan" class="bg-[#fafafa] text-[#0a1c32] antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 light-surface">
+    <section class="bg-[#140924] text-[#ebf1ff] border-b-2 border-[#000000]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3 max-w-3xl">
+          <nav aria-label="Breadcrumb" class="text-xs font-display font-bold uppercase tracking-wider text-[#b7e44b]">
+            <a href="index.html" class="hover:underline">Beranda</a> / <span>Zona Perizinan</span>
+          </nav>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            Zona Perizinan: Pengajuan Izin Kegiatan &amp; Program Kerja
+          </h1>
+          <p class="text-sm sm:text-base text-[#d4e3ff] leading-relaxed">
+            Gunakan laman ini untuk mengajukan permohonan perizinan program kerja, pelaksanaan acara, atau rekomendasi kegiatan dari organisasi maupun kepanitiaan kepada BEM Politeknik APP Jakarta.
+          </p>
+        </div>
+
+        <div id="perizinan-connection-badge" class="sticker-chip bg-[#bfd0ee] text-[#0a1c32] shrink-0">
+          <span>Memeriksa status koneksi...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f0f3ff] py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 nb-card p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-[#140924]">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[#5600b4] text-[26px]" aria-hidden="true">assignment_turned_in</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-[#0a1c32]">Formulir Pengajuan Perizinan</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-[#c5f258] border border-[#140924] font-display font-bold text-xs text-[#140924]">Zona Perizinan</span>
+          </div>
+
+          <form id="zona-perizinan-form" class="flex flex-col gap-5" novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label for="perizinan-nama" class="font-display font-bold text-sm text-[#0a1c32]">
+                1. Nama Kegiatan <span class="text-[#ba1a1a]">*</span>
+              </label>
+              <input id="perizinan-nama" type="text" required class="nb-input text-sm" placeholder="Contoh: Seminar Nasional Logistik Industri 2026" />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="perizinan-organisasi" class="font-display font-bold text-sm text-[#0a1c32]">
+                2. Organisasi atau Kepanitiaan <span class="text-[#ba1a1a]">*</span>
+              </label>
+              <input id="perizinan-organisasi" type="text" required class="nb-input text-sm" placeholder="Contoh: HIMA MLIE / UKM Musik / Panitia Dies Natalis" />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="perizinan-peruntukan" class="font-display font-bold text-sm text-[#0a1c32]">
+                3. Peruntukan Perizinan <span class="text-[#ba1a1a]">*</span>
+              </label>
+              <textarea id="perizinan-peruntukan" rows="4" required class="nb-input text-sm" placeholder="Jelaskan peruntukan izin yang diajukan (misal: izin penyelenggaraan program kerja, surat pengantar atau rekomendasi kegiatan BEM, estimasi tanggal pelaksanaan, dan keterangan pendukung)..."></textarea>
+            </div>
+
+            <div class="p-4 rounded-lg bg-[#f0f3ff] border-2 border-[#140924] grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-7 flex flex-col gap-1.5">
+                <label for="perizinan-kontak-pengaju" class="font-display font-bold text-xs uppercase text-[#0a1c32]">
+                  Kontak Penanggung Jawab Pemohon (Opsional)
+                </label>
+                <input id="perizinan-kontak-pengaju" type="text" class="nb-input text-sm" placeholder="Nama Ketua Pelaksana / Nomor WA / Email" />
+              </div>
+
+              <div class="sm:col-span-5 flex flex-col gap-1.5">
+                <label for="perizinan-urgensi" class="font-display font-bold text-xs uppercase text-[#0a1c32]">
+                  Tingkat Urgensi:
+                </label>
+                <select id="perizinan-urgensi" class="nb-input py-2.5 px-3 text-sm font-semibold">
+                  <option value="Normal">Normal</option>
+                  <option value="Mendesak">Mendesak</option>
+                  <option value="Masukan Berkala">Masukan Berkala</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="perizinan-lampiran-input" class="font-display font-bold text-sm text-[#0a1c32]">
+                4. Lampiran Surat Pengantar atau Proposal (Opsional, Maks. 4 MB)
+              </label>
+              <label id="perizinan-lampiran-dropzone" for="perizinan-lampiran-input" class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg border-2 border-dashed border-[#5600b4] bg-[#fafafa] hover:bg-[#e6eeff] cursor-pointer transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[#5600b4] text-[28px]" aria-hidden="true">upload_file</span>
+                  <div>
+                    <p class="font-display font-bold text-sm text-[#0a1c32]">Pilih atau seret file ke sini</p>
+                    <p class="text-xs text-[#4b4456]">Mendukung PNG, JPG, PDF, atau dokumen (maks. 4 MB)</p>
+                  </div>
+                </div>
+                <span class="nb-btn nb-btn-ghost text-xs uppercase px-3 py-2">Pilih File</span>
+                <input id="perizinan-lampiran-input" type="file" accept="image/*,.pdf,.doc,.docx" class="sr-only" />
+              </label>
+              <div id="perizinan-lampiran-error" class="hidden p-3 rounded-lg border-2 border-[#ba1a1a] bg-[#ffdad6] text-[#93000a] text-xs font-semibold"></div>
+              <div id="perizinan-lampiran-preview" class="hidden"></div>
+            </div>
+
+            <div id="perizinan-submit-feedback" role="status" aria-live="polite" class="hidden"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-[#4b4456]">
+                Pastikan berkas dan detail peruntukan diisi jelas agar tim BEM dapat meninjau pengajuan dengan cepat.
+              </p>
+              <button type="submit" id="perizinan-submit-btn" class="nb-btn nb-btn-primary text-sm uppercase px-6 py-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                <span>Ajukan Perizinan</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="nb-card p-6 bg-white flex flex-col gap-4">
+            <h2 class="font-display font-bold text-xl text-[#0a1c32] flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#5600b4]" aria-hidden="true">contact_mail</span>
+              <span>Kontak Resmi Perizinan BEM</span>
+            </h2>
+            <p class="text-sm text-[#4b4456]">
+              Untuk koordinasi lanjutan atau konfirmasi status surat perizinan program kerja, hubungi saluran resmi berikut:
+            </p>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded-lg bg-[#f0f3ff] border-2 border-[#140924]">
+                <p class="font-display font-bold text-xs uppercase tracking-wider text-[#5600b4]">Contact Person</p>
+                <p id="perizinan-cp-display" class="text-sm font-semibold text-[#0a1c32] mt-1">
+                  [Akan diisi belakangan: Nomor WhatsApp Narahubung BEM APP Jakarta]
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-[#ffd8e8]/55 border-2 border-[#b0007b]">
+                <p class="font-display font-bold text-xs uppercase tracking-wider text-[#8a005f]">Email Resmi Perizinan</p>
+                <p id="perizinan-email-display" class="text-sm font-semibold text-[#0a1c32] mt-1">
+                  [Akan diisi belakangan: Alamat Email Resmi Perizinan BEM APP Jakarta]
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="nb-card p-6 flex flex-col gap-4">
+            <h2 class="font-display font-bold text-xl text-[#0a1c32] flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#5600b4]" aria-hidden="true">fact_check</span>
+              <span>Alur Pengajuan Perizinan</span>
+            </h2>
+            <ol class="flex flex-col gap-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#b7e44b] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Kirim Pengajuan &amp; Lampiran</p>
+                  <p class="text-xs text-[#4b4456]">Isi nama kegiatan, organisasi/kepanitiaan, peruntukan, tingkat urgensi, serta lampiran proposal jika ada.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#e6eeff] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Verifikasi Berkas oleh Tim BEM</p>
+                  <p class="text-xs text-[#4b4456]">Pengurus BEM meninjau kesesuaian jadwal kegiatan, peruntukan, dan kelengkapan administratif.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#ffd8e8] border-2 border-[#000000] font-display font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p class="font-display font-bold text-[#0a1c32]">Konfirmasi Tindak Lanjut</p>
+                  <p class="text-xs text-[#4b4456]">Informasi persetujuan maupun catatan revisi disampaikan melalui Contact Person atau Email resmi di atas.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="nb-card p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg text-[#0a1c32]">Riwayat Pengajuan Sesi Lokal</h2>
+                <p class="text-xs text-[#4b4456]">Catatan sementara yang tersimpan di browser Anda saat ini.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="perizinan-export-csv-btn" class="nb-btn nb-btn-lime text-xs px-3 py-1.5">Unduh CSV</button>
+                <button type="button" id="perizinan-clear-log-btn" class="nb-btn nb-btn-ghost text-xs px-3 py-1.5">Bersihkan</button>
+              </div>
+            </div>
+            <div id="perizinan-local-log-list" class="flex flex-col gap-3 max-h-[360px] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sheets-client.js"></script>
+  <script src="js/zona-perizinan.js"></script>
+</body>
+</html>

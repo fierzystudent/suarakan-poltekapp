@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suarakan · Laman Aspirasi, Literasi Kritis, &amp; Zona Aman Politeknik APP Jakarta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "system-ui", "sans-serif"],
+            body: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="beranda" class="bg-[#fafafa] text-[#0a1c32] antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+    <section class="relative bg-[#140924] text-[#ebf1ff] overflow-hidden border-b-2 border-[#000000]">
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-end opacity-25" aria-hidden="true">
+        <svg class="w-[620px] h-[620px] translate-x-24" fill="none" viewBox="0 0 600 600">
+          <circle cx="300" cy="300" r="120" stroke="#f00fa9" stroke-width="2" stroke-dasharray="14 10" />
+          <circle cx="300" cy="300" r="190" stroke="#b7e44b" stroke-width="2" stroke-dasharray="18 12" />
+          <circle cx="300" cy="300" r="260" stroke="#7300ed" stroke-width="2" stroke-dasharray="8 8" />
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <span class="sticker-chip sticker-tilt-left bg-[#b7e44b] text-[#140924] w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+            <span>Portal Layanan Mahasiswa</span>
+          </span>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] text-white leading-[1.08] tracking-tight">
+            Satu Portal Aspirasi, <span class="text-[#b7e44b]">Literasi Kritis</span>, &amp; <span class="text-[#f00fa9]">Zona Aman</span> Mahasiswa
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#d4e3ff] max-w-2xl leading-relaxed">
+            Wadah terpadu bagi mahasiswa Politeknik APP Jakarta untuk menyampaikan keluhan kampus, membaca kajian berita bebas framing dan bebas hoaks, melaporkan perundungan maupun pelecehan secara aman, serta mengajukan perizinan program kerja ke BEM.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="zona-bersuara.html" class="nb-btn nb-btn-magenta text-sm uppercase">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              <span>Buka Zona Bersuara</span>
+            </a>
+            <a href="zona-literasi.html" class="nb-btn nb-btn-lime text-sm uppercase">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              <span>Buka Zona Literasi</span>
+            </a>
+            <a href="zona-aman.html" class="nb-btn nb-btn-ghost text-sm uppercase">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+              <span>Akses Zona Aman</span>
+            </a>
+            <a href="zona-perizinan.html" class="nb-btn nb-btn-primary text-sm uppercase">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+              <span>Zona Perizinan</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="nb-card-dark p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#7300ed]">
+              <span class="font-display font-bold text-sm uppercase tracking-wider text-[#b7e44b]">Direktori Layanan Suarakan</span>
+              <span class="px-2.5 py-0.5 rounded bg-[#140924] border border-[#f00fa9] font-display font-bold text-xs text-[#f00fa9]">4 ZONA AKTIF</span>
+            </div>
+
+            <ul class="flex flex-col gap-3 text-sm">
+              <li class="p-3 rounded-lg bg-[#140924] border border-[#7300ed] flex items-start gap-3">
+                <span class="material-symbols-outlined text-[#b7e44b] shrink-0" aria-hidden="true">campaign</span>
+                <div>
+                  <p class="font-display font-bold text-white">Zona Bersuara</p>
+                  <p class="text-xs text-[#d4e3ff]">Pengaduan keluhan mahasiswa beserta lampiran foto atau dokumen bukti.</p>
+                </div>
+              </li>
+              <li class="p-3 rounded-lg bg-[#140924] border border-[#7300ed] flex items-start gap-3">
+                <span class="material-symbols-outlined text-[#f00fa9] shrink-0" aria-hidden="true">newspaper</span>
+                <div>
+                  <p class="font-display font-bold text-white">Zona Literasi</p>
+                  <p class="text-xs text-[#d4e3ff]">Tangkapan layar berita, perbandingan narasi vs fakta, serta kiriman cek fakta.</p>
+                </div>
+              </li>
+              <li class="p-3 rounded-lg bg-[#140924] border border-[#7300ed] flex items-start gap-3">
+                <span class="material-symbols-outlined text-[#b7e44b] shrink-0" aria-hidden="true">health_and_safety</span>
+                <div>
+                  <p class="font-display font-bold text-white">Zona Aman</p>
+                  <p class="text-xs text-[#d4e3ff]">Pelaporan privat tolak perundungan dan pelecehan, plus pemberdayaan korban.</p>
+                </div>
+              </li>
+              <li class="p-3 rounded-lg bg-[#140924] border border-[#7300ed] flex items-start gap-3">
+                <span class="material-symbols-outlined text-[#f00fa9] shrink-0" aria-hidden="true">assignment_turned_in</span>
+                <div>
+                  <p class="font-display font-bold text-white">Zona Perizinan</p>
+                  <p class="text-xs text-[#d4e3ff]">Pengajuan perizinan program kerja maupun kegiatan organisasi ke BEM.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-wrap bg-[#b7e44b] text-[#140924]" aria-label="Sorotan prinsip layanan">
+      <div class="ticker-track font-display font-bold text-xs sm:text-sm uppercase tracking-wider">
+        <span>ZONA BERSUARA: PENGADUAN MAHASISWA &amp; LAMPIRAN BUKTI</span>
+        <span>·</span>
+        <span>ZONA LITERASI: BERITA TERKAJI BEBAS FRAMING &amp; HOAKS</span>
+        <span>·</span>
+        <span>ZONA AMAN: TOLAK PERUNDUNGAN, TOLAK PELECEHAN &amp; PEMBERDAYAAN KORBAN</span>
+        <span>·</span>
+        <span>ZONA PERIZINAN: PENGAJUAN IZIN PROGRAM KERJA KE BEM</span>
+        <span>·</span>
+        <span>RUJUKAN HUKUM: PERMENDIKBUDRISTEK NO. 55 TAHUN 2024 (PPKPT)</span>
+        <span>·</span>
+        <span>ZONA BERSUARA: PENGADUAN MAHASISWA &amp; LAMPIRAN BUKTI</span>
+        <span>·</span>
+        <span>ZONA LITERASI: BERITA TERKAJI BEBAS FRAMING &amp; HOAKS</span>
+      </div>
+    </div>
+
+    <section class="light-surface bg-[#f0f3ff] py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div>
+          <p class="font-display font-bold text-xs uppercase tracking-widest text-[#5600b4]">Empat Zona Layanan dalam Satu Portal</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#0a1c32] mt-1">Pilih Layanan yang Anda Butuhkan</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <article class="nb-card p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="sticker-chip bg-[#bfd0ee] text-[#0a1c32] w-fit">Pengaduan Mahasiswa</span>
+              <h3 class="font-display font-bold text-2xl text-[#0a1c32]">Zona Bersuara: Adukan Kendala Kampus dengan Bukti</h3>
+              <p class="text-sm sm:text-base text-[#4b4456] leading-relaxed">
+                Laporkan masalah fasilitas ruang kelas/lab, kendala UKT, layanan disabilitas, atau layanan birokrasi secara anonim maupun terbuka. Formulir dilengkapi fitur unggah foto atau dokumen bukti dan terhubung langsung ke sistem pencatatan aspirasi BEM.
+              </p>
+            </div>
+            <div class="pt-1">
+              <a href="zona-bersuara.html" class="nb-btn nb-btn-primary text-sm uppercase">
+                <span>Buka Zona Bersuara</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="nb-card p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="sticker-chip sticker-tilt-right bg-[#ffd8e8] text-[#3c0028] w-fit">Literasi &amp; Anti-Framing</span>
+              <h3 class="font-display font-bold text-2xl text-[#0a1c32]">Zona Literasi: Bedah Fakta Tanpa Framing</h3>
+              <p class="text-sm sm:text-base text-[#4b4456] leading-relaxed">
+                Menyajikan berita dan kajian isu publik maupun kampus yang sudah diverifikasi BEM. Setiap artikel menampilkan tangkapan layar isu yang beredar, pembandingan narasi framing dengan fakta primer, serta form Titip Cek Fakta dari mahasiswa.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="zona-literasi.html" class="nb-btn nb-btn-magenta text-sm uppercase">
+                <span>Buka Zona Literasi</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="kelola-konten.html" class="nb-btn nb-btn-ghost text-xs uppercase">Input Berita (Tim BEM)</a>
+            </div>
+          </article>
+
+          <article class="nb-card-dark p-6 sm:p-8 text-[#ebf1ff] flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="sticker-chip bg-[#b7e44b] text-[#140924] w-fit">Zona Aman &amp; Pemberdayaan</span>
+              <h3 class="font-display font-bold text-2xl text-white">Zona Aman: Tolak Perundungan, Tolak Pelecehan &amp; Pemberdayaan Korban</h3>
+              <p class="text-sm sm:text-base text-[#d4e3ff] leading-relaxed">
+                Layanan terisolasi untuk melaporkan perundungan, kekerasan seksual atau verbal, dan ketimpangan relasi kuasa dengan jalur rujukan Satgas PPKPT serta ruang artikel edukasi dan pemberdayaan.
+              </p>
+            </div>
+            <div class="pt-1">
+              <a href="zona-aman.html" class="nb-btn nb-btn-lime text-sm uppercase">
+                <span>Masuk ke Zona Aman</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="nb-card p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="sticker-chip bg-[#c5f258] text-[#140924] w-fit">Perizinan Kegiatan Mahasiswa</span>
+              <h3 class="font-display font-bold text-2xl text-[#0a1c32]">Zona Perizinan: Ajukan Izin Program Kerja ke BEM</h3>
+              <p class="text-sm sm:text-base text-[#4b4456] leading-relaxed">
+                Kanal pengajuan resmi bagi organisasi kemahasiswaan maupun kepanitiaan untuk menyampaikan nama kegiatan, peruntukan, tingkat urgensi, dan dokumen pengantar yang memerlukan perizinan dari BEM.
+              </p>
+            </div>
+            <div class="pt-1">
+              <a href="zona-perizinan.html" class="nb-btn nb-btn-primary text-sm uppercase">
+                <span>Buka Zona Perizinan</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

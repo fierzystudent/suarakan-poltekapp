@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona Aman · Tolak Perundungan, Tolak Pelecehan &amp; Pemberdayaan | Suarakan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "system-ui", "sans-serif"],
+            body: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="zona-aman" class="bg-[#140924] text-[#ebf1ff] antialiased min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+    <section class="bg-[#140924] border-b-2 border-[#000000] py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-3 max-w-3xl">
+          <nav aria-label="Breadcrumb" class="text-xs font-display font-bold uppercase tracking-wider text-[#b7e44b]">
+            <a href="index.html" class="hover:underline">Beranda</a> / <span>Zona Aman</span>
+          </nav>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            Zona Aman: Tolak Perundungan, Tolak Pelecehan &amp; Pemberdayaan Korban
+          </h1>
+          <p class="text-sm sm:text-base text-[#d4e3ff] leading-relaxed">
+            Kanal privat khusus untuk melaporkan perundungan (bullying), kekerasan seksual, kekerasan psikis, dan penyalahgunaan relasi kuasa di lingkungan Politeknik APP Jakarta. Laporan di laman ini dipisahkan ke jalur khusus dan tidak pernah dipublikasikan ke daftar umum.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          <div class="nb-card-dark p-5 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[#f00fa9] text-[28px]" aria-hidden="true">visibility_off</span>
+            <h2 class="font-display font-bold text-lg text-white">Pelaporan Privat &amp; Terisolasi</h2>
+            <p class="text-sm text-[#d4e3ff] leading-relaxed">
+              Identitas pelapor bersifat opsional. Data masuk ke tab khusus tim pendamping Zona Aman, terpisah dari keluhan fasilitas umum.
+            </p>
+          </div>
+
+          <div class="nb-card-dark p-5 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[#b7e44b] text-[28px]" aria-hidden="true">gavel</span>
+            <h2 class="font-display font-bold text-lg text-white">Payung Permendikbudristek 55/2024</h2>
+            <p class="text-sm text-[#d4e3ff] leading-relaxed">
+              Mengacu pada aturan PPKPT yang mencakup kekerasan fisik, psikis, perundungan, kekerasan seksual, diskriminasi, serta kebijakan bermuatan kekerasan.
+            </p>
+          </div>
+
+          <div class="nb-card-dark p-5 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[#f00fa9] text-[28px]" aria-hidden="true">diversity_3</span>
+            <h2 class="font-display font-bold text-lg text-white">Pemberdayaan Korban</h2>
+            <p class="text-sm text-[#d4e3ff] leading-relaxed">
+              Mendampingi penyintas dalam perlindungan hak mahasiswa dan rasa aman selama berkegiatan di kampus, konseling rujukan, serta eskalasi terukur ke Satgas PPKPT.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-surface bg-[#f0f3ff] text-[#0a1c32] py-12 lg:py-16 border-b-2 border-[#000000]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 nb-card p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-[#140924]">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-[#0a1c32]">Formulir Laporan Privat Zona Aman</h2>
+            <span class="sticker-chip bg-[#ffd8e8] text-[#3c0028]">Privat</span>
+          </div>
+
+          <form id="zona-aman-form" class="flex flex-col gap-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ra-peran" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Peran Pelapor</label>
+                <select id="ra-peran" class="nb-input text-sm font-semibold">
+                  <option value="Korban Langsung">Saya sendiri (Korban)</option>
+                  <option value="Saksi / Rekan">Saksi atau Rekan Terdekat</option>
+                </select>
+              </div>
+              <div>
+                <label for="ra-kategori" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Bentuk Kejadian</label>
+                <select id="ra-kategori" class="nb-input text-sm font-semibold">
+                  <option value="Perundungan / Bullying">Perundungan (Bullying) / Perploncoan</option>
+                  <option value="Pelecehan / Kekerasan Seksual">Pelecehan / Kekerasan Seksual</option>
+                  <option value="Kekerasan Psikis / Verbal">Kekerasan Psikis / Ancaman Verbal</option>
+                  <option value="Intimidasi Relasi Kuasa / Diskriminasi">Intimidasi Relasi Kuasa / Diskriminasi</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="p-4 rounded-lg bg-[#f0f3ff] border-2 border-[#140924] flex flex-col gap-2">
+              <legend class="font-display font-bold text-xs uppercase text-[#0a1c32] px-1">Dukungan yang Dibutuhkan</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2 min-h-[40px] cursor-pointer">
+                  <input type="checkbox" name="ra-dukungan" value="Pendampingan Psikologis / Konseling" class="w-4 h-4 accent-[#b0007b]" />
+                  <span>Pendampingan Psikologis / Konseling</span>
+                </label>
+                <label class="flex items-center gap-2 min-h-[40px] cursor-pointer">
+                  <input type="checkbox" name="ra-dukungan" value="Rujukan ke Satgas PPKPT Kampus" class="w-4 h-4 accent-[#b0007b]" />
+                  <span>Rujukan ke Satgas PPKPT Kampus</span>
+                </label>
+                <label class="flex items-center gap-2 min-h-[40px] cursor-pointer">
+                  <input type="checkbox" name="ra-dukungan" value="Pendampingan &amp; Advokasi Hak Mahasiswa" class="w-4 h-4 accent-[#b0007b]" />
+                  <span>Pendampingan &amp; Advokasi Hak Mahasiswa</span>
+                </label>
+                <label class="flex items-center gap-2 min-h-[40px] cursor-pointer">
+                  <input type="checkbox" name="ra-dukungan" value="Pencatatan Kejadian Saja" class="w-4 h-4 accent-[#b0007b]" />
+                  <span>Sekadar Mencatat Kejadian</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="ra-kronologi" class="block font-display font-bold text-sm text-[#0a1c32] mb-1.5">
+                Kronologi Singkat &amp; Situasi Saat Ini <span class="text-[#ba1a1a]">*</span>
+              </label>
+              <textarea id="ra-kronologi" rows="5" required class="nb-input text-sm" placeholder="Ceritakan sebatas yang Anda nyaman bagikan saat ini (apa yang terjadi, kapan kira-kira, dan apakah Anda saat ini dalam kondisi aman)..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ra-kontak" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Kontak Aman Pilihan (Opsional)</label>
+                <input id="ra-kontak" type="text" class="nb-input text-sm" placeholder="Kosongkan jika anonim penuh, atau isi WA/Email/Telegram" />
+              </div>
+              <div>
+                <label for="ra-lampiran-input" class="block font-display font-bold text-xs uppercase text-[#0a1c32] mb-1.5">Bukti Pendukung (Opsional)</label>
+                <input id="ra-lampiran-input" type="file" accept="image/*,.pdf" class="block w-full text-xs text-[#0a1c32] file:mr-3 file:py-2 file:px-3 file:rounded file:border-2 file:border-[#000000] file:bg-[#e6eeff] file:font-bold" />
+                <p id="ra-lampiran-info" class="text-xs text-[#4b4456] mt-1">Opsional (PNG/JPG/PDF maks. 4 MB)</p>
+              </div>
+            </div>
+
+            <div id="zona-aman-feedback" role="status" aria-live="polite" class="hidden"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <a href="layanan-advokasi.html#kebijakan-privasi" class="text-xs font-bold text-[#5600b4] underline">Baca Jaminan Kerahasiaan Data</a>
+              <button type="submit" id="ra-submit-btn" class="nb-btn nb-btn-magenta text-sm uppercase">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span>Kirim Laporan Privat</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="nb-card p-6 bg-white flex flex-col gap-3">
+            <h3 class="font-display font-bold text-lg text-[#0a1c32]">Saluran Rujukan &amp; Kontak Darurat</h3>
+            <p class="text-sm text-[#4b4456] leading-relaxed">
+              Setiap laporan ditangani secara rahasia oleh tim pendamping resmi yang ditunjuk bersama rujukan layanan kampus terkait.
+            </p>
+            <div class="p-4 rounded-lg bg-[#ffd8e8]/60 border-2 border-[#b0007b] text-sm">
+              <p class="font-display font-bold text-xs uppercase text-[#8a005f]">Catatan Kontak Resmi</p>
+              <p class="text-[#0a1c32] mt-1">
+                [ISI NOMOR HOTLINE / KONTAK SATGAS PPKPT &amp; KONSELOR RESMI POLITEKNIK APP JAKARTA SAAT KANAL AKTIF]
+              </p>
+            </div>
+          </div>
+
+          <div class="nb-card p-6 bg-[#bfd0ee] flex flex-col gap-3">
+            <h3 class="font-display font-bold text-lg text-[#0a1c32]">Jika Anda dalam Bahaya Fisik Mendesak</h3>
+            <ul class="list-disc pl-5 text-sm text-[#0a1c32] flex flex-col gap-1.5">
+              <li>Menuju ruang publik kampus yang ramai atau pos keamanan kampus terdekat.</li>
+              <li>Hubungi teman tepercaya atau keluarga untuk menemani Anda berpindah lokasi.</li>
+              <li>Simpan tangkapan layar pesan atau bukti jika aman dilakukan tanpa risiko.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bg-[#140924] py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="font-display font-bold text-xs uppercase tracking-widest text-[#b7e44b]">Edukasi &amp; Pemberdayaan</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Artikel &amp; Panduan Zona Aman</h2>
+          </div>
+          <a href="kelola-konten.html?target=zona-aman" class="nb-btn nb-btn-lime text-xs uppercase w-fit">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>Kelola Artikel Zona Aman</span>
+          </a>
+        </div>
+
+        <div id="zona-aman-articles"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="zona-aman-modal" role="dialog" aria-modal="true" aria-labelledby="ra-modal-title" class="hidden fixed inset-0 z-50 bg-[#140924]/85 p-4 items-center justify-center overflow-y-auto">
+    <div class="bg-white text-[#0a1c32] border-2 border-[#000000] shadow-[6px_6px_0_#b7e44b] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between gap-4 pb-3 mb-4 border-b-2 border-[#140924]">
+        <h2 id="ra-modal-title" class="font-display font-bold text-sm uppercase text-[#5600b4]">Materi Zona Aman</h2>
+        <button type="button" id="zona-aman-modal-close" class="nb-btn nb-btn-ghost text-xs px-3 py-1.5">Tutup (Esc)</button>
+      </div>
+      <div id="zona-aman-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="data/zona-aman.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sheets-client.js"></script>
+  <script src="js/zona-aman.js"></script>
+</body>
+</html>
